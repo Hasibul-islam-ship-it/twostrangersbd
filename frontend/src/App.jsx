@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { io } from 'socket.io-client'
 import { Send, SkipForward, Image as ImageIcon, Moon, Sun, Languages, Flag, Ban, X, PhoneOff } from 'lucide-react'
-const socket = io('http://localhost:5000');
+const socket = io('https://twostrangersbd-backend.vercel.app');
 export default function App(){
   const [page,setPage]=useState('home');
   const [dark,setDark]=useState(false);
@@ -37,7 +37,7 @@ export default function App(){
   function doReport(){ socket.emit('report'); alert('Reported'); }
   function doBlock(){ socket.emit('disconnect-btn'); alert('Blocked'); }
   function onFile(e){ let f=e.target.files[0]; if(!f) return; if(!['image/jpeg','image/jpg','image/png','image/webp'].includes(f.type)) return alert('Only JPG/PNG/WEBP'); if(f.size>5*1024*1024) return alert('Max 5MB'); setPreviewFile(f); setPreview(URL.createObjectURL(f)); }
-  async function sendImage(){ if(!previewFile) return; setUploading(true); let fd=new FormData(); fd.append('image',previewFile); let res=await fetch('http://localhost:5000/api/upload',{method:'POST',body:fd}); let data=await res.json(); socket.emit('send-image',data.url); setMsgs(p=>[...p,{type:'image',url:data.url,me:true,time:'now'}]); setPreview(null); setPreviewFile(null); setUploading(false); }
+  async function sendImage(){ if(!previewFile) return; setUploading(true); let fd=new FormData(); fd.append('image',previewFile); let res=await fetch('https://twostrangersbd-backend.vercel.app/api/upload',{method:'POST',body:fd}); let data=await res.json(); socket.emit('send-image',data.url); setMsgs(p=>[...p,{type:'image',url:data.url,me:true,time:'now'}]); setPreview(null); setPreviewFile(null); setUploading(false); }
   if(page!=='chat'){
     return (
       <div className={dark?'dark':''}>
